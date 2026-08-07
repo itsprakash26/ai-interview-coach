@@ -1,11 +1,8 @@
 const express = require("express");
-
 const router = express.Router();
 
-router.get("/", (req, res) => {
-  res.json({
-    message: "Auth Route Working ",
-  });
-});
+const { registerUser } = require("../controllers/authController");
+
+router.post("/register", registerUser);
 
 module.exports = router;
