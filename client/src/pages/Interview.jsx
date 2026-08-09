@@ -22,6 +22,7 @@ function Interview() {
   const [answers, setAnswers] = useState([]);
   const [loading, setLoading] = useState(false);
 
+  
   // If no questions were received
   if (!questions.length) {
     return (
@@ -46,60 +47,68 @@ function Interview() {
 
   const question = questions[currentQuestion]?.question;
 
-  const handleNext = async () => {
-    if (!answer.trim()) {
-      alert("Please enter your answer before continuing.");
-      return;
+const handleNext = async () => {
+  if (!answer.trim()) {
+    alert("Please enter your answer before continuing.");
+    return;
+  }
+
+  const updatedAnswers = [
+    ...answers,
+    {
+      question: question,
+      answer: answer,
+    },
+  ];
+
+  if (currentQuestion === questions.length - 1) {
+    try {
+      setLoading(true);
+
+      const token = localStorage.getItem("token");
+
+      const response = await axios.post(
+        "http://localhost:5000/api/ai/evaluate-interview",
+        {
+          role,
+          experience,
+          questions,
+          answers: updatedAnswers,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      navigate("/interview-result", {
+        state: {
+          role,
+          experience,
+          questions,
+          answers: updatedAnswers,
+          evaluation: response.data.evaluation,
+        },
+      });
+    } catch (error) {
+      console.error("Evaluation Error:", error);
+
+      alert(
+        error.response?.data?.message ||
+          "Failed to evaluate interview"
+      );
+    } finally {
+      setLoading(false);
     }
 
-    const updatedAnswers = [
-      ...answers,
-      {
-        question: question,
-        answer: answer,
-      },
-    ];
+    return;
+  }
 
-    // If this is the last question
-    if (currentQuestion === questions.length - 1) {
-      try {
-        setLoading(true);
-
-        const response = await axios.post(
-          "http://localhost:5000/api/ai/evaluate-interview",
-          {
-            role,
-            experience,
-            questions,
-            answers: updatedAnswers,
-          },
-        );
-
-        navigate("/interview-result", {
-          state: {
-            role,
-            experience,
-            questions,
-            answers: updatedAnswers,
-            evaluation: response.data.evaluation,
-          },
-        });
-      } catch (error) {
-        console.error("Evaluation Error:", error);
-
-        alert(error.response?.data?.message || "Failed to evaluate interview");
-      } finally {
-        setLoading(false);
-      }
-
-      return;
-    }
-
-    // Move to next question
-    setAnswers(updatedAnswers);
-    setAnswer("");
-    setCurrentQuestion((prev) => prev + 1);
-  };
+  setAnswers(updatedAnswers);
+  setAnswer("");
+  setCurrentQuestion((prev) => prev + 1);
+};
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">

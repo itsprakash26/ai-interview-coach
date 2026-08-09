@@ -1,4 +1,5 @@
 const { GoogleGenAI } = require("@google/genai");
+const Interview = require("../models/Interview");
 
 console.log(
   "Gemini API Key Loaded:",
@@ -152,8 +153,39 @@ Important:
 
     const evaluation = JSON.parse(response.text);
 
+    // Save interview to MongoDB
+    const interview = await Interview.create({
+      user: req.user.id,
+
+      role,
+      experience,
+
+      questions,
+      answers,
+
+      overallScore: evaluation.overallScore,
+
+      technicalScore: evaluation.technicalScore,
+
+      communicationScore:
+        evaluation.communicationScore,
+
+      problemSolvingScore:
+        evaluation.problemSolvingScore,
+
+      strengths: evaluation.strengths,
+
+      improvements: evaluation.improvements,
+
+      feedback: evaluation.feedback,
+
+      questionFeedback:
+        evaluation.questionFeedback,
+    });
+
     res.status(200).json({
       success: true,
+      interviewId: interview._id,
       evaluation,
     });
 
