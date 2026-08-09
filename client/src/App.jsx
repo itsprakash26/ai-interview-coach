@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import CreateInterview from "./pages/CreateInterview";
 import Interview from "./pages/Interview";
 import InterviewResult from "./pages/InterviewResult";
+import InterviewDetails from "./pages/InterviewDetails";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
         <Route path="/interview" element={<Interview />} />
 
         <Route path="/interview-result" element={<InterviewResult />} />
+        <Route path="/interview/:id" element={<InterviewDetails />} />
       </Routes>
     </BrowserRouter>
   );

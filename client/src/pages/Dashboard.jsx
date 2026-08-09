@@ -34,6 +34,23 @@ function Dashboard() {
 
   const navigate = useNavigate();
 
+  const totalInterviews = interviews.length;
+
+  const averageScore =
+    totalInterviews > 0
+      ? Math.round(
+          interviews.reduce(
+            (sum, interview) => sum + interview.overallScore,
+            0,
+          ) / totalInterviews,
+        )
+      : "--";
+
+  const lastInterview =
+    totalInterviews > 0
+      ? new Date(interviews[0].createdAt).toLocaleDateString()
+      : "Not yet";
+
   const user = JSON.parse(localStorage.getItem("user"));
 
   const handleLogout = () => {
@@ -85,7 +102,7 @@ function Dashboard() {
           </p>
         </div>
         {/* Start Interview */}
-        <div className="rounded-2xl border border-violet-500/20 bg-gradient-to-r from-violet-500/10 to-blue-500/10 p-8 md:p-10">
+        <div className="rounded-2xl border  border-violet-500/20 bg-gradient-to-r from-violet-500/10 to-blue-500/10 p-8 md:p-10">
           <div className="max-w-2xl">
             <div className="w-14 h-14 rounded-xl bg-violet-500/20 flex items-center justify-center text-violet-400 text-2xl">
               <FiPlus />
@@ -109,11 +126,23 @@ function Dashboard() {
         </div>
         {/* Stats */}
         <div className="grid sm:grid-cols-3 gap-5 mt-8">
-          <StatCard icon={<FiClock />} title="Interviews" value="0" />
+          <StatCard
+            icon={<FiClock />}
+            title="Interviews"
+            value={totalInterviews}
+          />
 
-          <StatCard icon={<FiBarChart2 />} title="Average Score" value="--" />
+          <StatCard
+            icon={<FiBarChart2 />}
+            title="Average Score"
+            value={averageScore === "--" ? "--" : `${averageScore}/100`}
+          />
 
-          <StatCard icon={<FiClock />} title="Last Interview" value="Not yet" />
+          <StatCard
+            icon={<FiClock />}
+            title="Last Interview"
+            value={lastInterview}
+          />
         </div>
         {/* Recent Interviews */}
         <div className="mt-10">
@@ -128,7 +157,8 @@ function Dashboard() {
               {interviews.map((interview) => (
                 <div
                   key={interview._id}
-                  className="border border-white/10 bg-white/[0.03] rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+                  onClick={() => navigate(`/interview/${interview._id}`)}
+                  className="border border-white/10 bg-white/[0.03] rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 cursor-pointer hover:border-violet-500/50 hover:bg-white/[0.05] transition"
                 >
                   <div>
                     <h3 className="text-lg font-semibold">{interview.role}</h3>
@@ -155,24 +185,6 @@ function Dashboard() {
             </div>
           )}
         </div>
-        <section className="mt-12">
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="text-xl font-semibold">Recent Interviews</h2>
-          </div>
-
-          <div className="border border-white/10 rounded-xl p-10 text-center bg-white/[0.02]">
-            <p className="text-slate-400">
-              You haven't completed any interviews yet.
-            </p>
-
-            <Link
-              to="/create-interview"
-              className="inline-block mt-4 text-violet-400 hover:text-violet-300"
-            >
-              Start your first interview →
-            </Link>
-          </div>
-        </section>
       </main>
     </div>
   );

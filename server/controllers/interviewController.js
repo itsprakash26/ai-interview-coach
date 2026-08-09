@@ -20,6 +20,35 @@ const getMyInterviews = async (req, res) => {
   }
 };
 
+const getInterviewById = async (req, res) => {
+  try {
+    const interview = await Interview.findOne({
+      _id: req.params.id,
+      user: req.user.id,
+    });
+
+    if (!interview) {
+      return res.status(404).json({
+        success: false,
+        message: "Interview not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      interview,
+    });
+  } catch (error) {
+    console.error("❌ FETCH INTERVIEW ERROR:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch interview",
+    });
+  }
+};
+
 module.exports = {
   getMyInterviews,
+  getInterviewById,
 };

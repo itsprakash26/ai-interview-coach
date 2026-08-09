@@ -5,8 +5,10 @@ const {
   evaluateInterview,
 } = require("../controllers/aiController");
 
+
 const {
   getMyInterviews,
+  getInterviewById,
 } = require("../controllers/interviewController");
 
 const protect = require("../middleware/authMiddleware");
@@ -27,6 +29,11 @@ router.get(
   "/my-interviews",
   protect,
   getMyInterviews
+);
+router.get(
+  "/interviews/:id",
+  protect,
+  getInterviewById
 );
 
 module.exports = router;
