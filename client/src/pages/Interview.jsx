@@ -68,7 +68,7 @@ const handleNext = async () => {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "http://localhost:5000/api/ai/evaluate-interview",
+        `${import.meta.env.VITE_API_URL}/api/ai/evaluate-interview`,
         {
           role,
           experience,

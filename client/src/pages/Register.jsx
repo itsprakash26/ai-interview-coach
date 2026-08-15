@@ -15,9 +15,9 @@ function Register() {
   const onSubmit = async (data) => {
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/auth/register",
-        data
-      );
+  `${import.meta.env.VITE_API_URL}/api/auth/register`,
+  data
+);
 
       toast.success(response.data.message);
 

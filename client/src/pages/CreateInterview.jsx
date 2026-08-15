@@ -47,7 +47,7 @@ function CreateInterview() {
 
   try {
     const response = await axios.post(
-      "http://localhost:5000/api/ai/generate-questions",
+      `${import.meta.env.VITE_API_URL}/api/ai/generate-questions`,
       {
         role: selectedRole,
         experience,

@@ -15,8 +15,8 @@ function Login() {
   const onSubmit = async (data) => {
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        data
+        `${import.meta.env.VITE_API_URL}/api/auth/login`,
+        data,
       );
 
       const { token, user } = response.data;
@@ -31,8 +31,7 @@ function Login() {
 
       navigate("/dashboard");
     } catch (error) {
-      const message =
-        error.response?.data?.message || "Login failed";
+      const message = error.response?.data?.message || "Login failed";
 
       toast.error(message);
     }
@@ -40,39 +39,25 @@ function Login() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center px-6">
-
       <div className="w-full max-w-md">
-
         {/* Logo */}
-        <Link
-          to="/"
-          className="block text-center text-3xl font-bold mb-8"
-        >
+        <Link to="/" className="block text-center text-3xl font-bold mb-8">
           Interview<span className="text-violet-500">Ace</span>
           <span className="text-slate-400"> AI</span>
         </Link>
 
         {/* Login Card */}
         <div className="border border-white/10 bg-white/[0.03] rounded-2xl p-8">
-
-          <h1 className="text-2xl font-bold text-center">
-            Welcome Back
-          </h1>
+          <h1 className="text-2xl font-bold text-center">Welcome Back</h1>
 
           <p className="text-slate-400 text-center mt-2 mb-8">
             Login to continue your interview preparation
           </p>
 
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="space-y-5"
-          >
-
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {/* Email */}
             <div>
-              <label className="block text-sm text-slate-300 mb-2">
-                Email
-              </label>
+              <label className="block text-sm text-slate-300 mb-2">Email</label>
 
               <input
                 type="email"
@@ -120,7 +105,6 @@ function Login() {
             >
               {isSubmitting ? "Logging in..." : "Login"}
             </button>
-
           </form>
 
           <p className="text-center text-slate-400 mt-6">
@@ -132,11 +116,8 @@ function Login() {
               Create Account
             </Link>
           </p>
-
         </div>
-
       </div>
-
     </div>
   );
 }

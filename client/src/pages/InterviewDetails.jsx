@@ -22,7 +22,7 @@ function InterviewDetails() {
         const token = localStorage.getItem("token");
 
         const response = await axios.get(
-          `http://localhost:5000/api/ai/interviews/${id}`,
+          `${import.meta.env.VITE_API_URL}/api/ai/interviews/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
