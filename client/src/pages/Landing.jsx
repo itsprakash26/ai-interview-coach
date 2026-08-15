@@ -213,7 +213,7 @@ function Landing() {
           </p>
 
           <p>
-            Built with React + Node.js + AI
+            Designed & Developed by <a href="https://professional-portfolio-dd3x.vercel.app/" target="_blank" className="text-violet-500 hover:underline">Om Prakash Choudhary</a>
           </p>
 
         </div>
