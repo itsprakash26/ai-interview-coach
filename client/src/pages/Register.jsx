@@ -1,3 +1,4 @@
+
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
@@ -14,13 +15,12 @@ function Register() {
 
   const onSubmit = async (data) => {
     try {
-   const response = await axios.post(
-  `${import.meta.env.VITE_API_URL}/api/auth/register`,
-  data
-);
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/auth/register`,
+        data
+      );
 
       toast.success(response.data.message);
-
       navigate("/login");
     } catch (error) {
       const message =
@@ -32,9 +32,7 @@ function Register() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center px-6 py-10">
-
       <div className="w-full max-w-md">
-
         {/* Logo */}
         <Link
           to="/"
@@ -46,7 +44,6 @@ function Register() {
 
         {/* Card */}
         <div className="border border-white/10 bg-white/[0.03] rounded-2xl p-8">
-
           <h1 className="text-2xl font-bold text-center">
             Create your account
           </h1>
@@ -55,8 +52,10 @@ function Register() {
             Start practicing smarter with AI
           </p>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="space-y-5"
+          >
             {/* Name */}
             <div>
               <label className="block text-sm text-slate-300 mb-2">
@@ -133,9 +132,10 @@ function Register() {
               disabled={isSubmitting}
               className="w-full py-3 rounded-lg bg-violet-600 hover:bg-violet-700 disabled:opacity-50 transition font-semibold"
             >
-              {isSubmitting ? "Creating Account..." : "Create Account"}
+              {isSubmitting
+                ? "Creating Account..."
+                : "Create Account"}
             </button>
-
           </form>
 
           <p className="text-center text-slate-400 mt-6">
@@ -147,11 +147,8 @@ function Register() {
               Login
             </Link>
           </p>
-
         </div>
-
       </div>
-
     </div>
   );
 }
